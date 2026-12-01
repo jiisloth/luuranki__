@@ -125,7 +125,7 @@ class Bot(discord.Client):
             if self.bulletin_board:
                 parsed_message = ""
                 if message.guild:
-                    parsed_message = self.parse_message_mentions(message.content, message.guild.roles, message.guild.members)
+                    parsed_message = await self.parse_message_mentions(message.content, message.guild.roles, message.guild.members)
                 await self.bulletin_board.on_new_message(message, parsed_message)
             if self.gallery:
                 await self.gallery.on_new_message(message)
@@ -137,7 +137,7 @@ class Bot(discord.Client):
         if self.bulletin_board:
             parsed_message = ""
             if message.guild:
-                parsed_message = self.parse_message_mentions(message.content, message.guild.roles, message.guild.members)
+                parsed_message = await self.parse_message_mentions(message.content, message.guild.roles, message.guild.members)
             await self.bulletin_board.on_message_edited(message, parsed_message)
         if self.gallery:
             await self.gallery.on_message_edited(message)
